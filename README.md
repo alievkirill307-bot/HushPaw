@@ -53,10 +53,10 @@
 
 ### Сборка
 
-1. Клонируйте репозиторий с сабмодулями:
+1. Клонируйте репозиторий (все зависимости, включая ByeDPI и hev-socks5-tunnel, уже включены в исходники):
 
 ```bash
-git clone --recurse-submodules
+git clone https://github.com/alievkirill307-bot/HushPaw.git
 ```
 
 2. Запустите сборку из корня репозитория:

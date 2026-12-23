@@ -53,10 +53,10 @@ The app runs entirely on the device and does not send traffic to remote servers.
 
 ### Building
 
-1. Clone the repository with its submodules:
+1. Clone the repository (all dependencies, including ByeDPI and hev-socks5-tunnel, are already vendored):
 
 ```bash
-git clone --recurse-submodules
+git clone https://github.com/alievkirill307-bot/HushPaw.git
 ```
 
 2. Run the build from the repository root:
