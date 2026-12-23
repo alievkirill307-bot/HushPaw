@@ -67,7 +67,7 @@ git clone https://github.com/alievkirill307-bot/HushPaw.git
 
 3. APK появится в `app/build/outputs/apk/release/`
 
-> Примечание: для сборки встроенного Python-прокси (Chaquopy) укажите путь к своему интерпретатору Python в `app/build.gradle.kts`. `hev-socks5-tunnel` под Windows не собирается — используйте WSL.
+> Примечание: для сборки встроенного Python-прокси (Chaquopy) укажите путь к своему интерпретатору Python 3.11 — свойством Gradle `chaquopy.buildPython` (например, `./gradlew assembleRelease -Pchaquopy.buildPython=C:/Python311/python.exe`) или переменной окружения `CHAQUOPY_BUILD_PYTHON`. По умолчанию используется `python` из `PATH`. `hev-socks5-tunnel` под Windows не собирается — используйте WSL.
 
 ### Лицензия
 

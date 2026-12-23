@@ -67,7 +67,7 @@ git clone https://github.com/alievkirill307-bot/HushPaw.git
 
 3. The APK will be located in `app/build/outputs/apk/release/`
 
-> Note: to build the embedded Python proxy (Chaquopy), set the path to your own Python interpreter in `app/build.gradle.kts`. `hev-socks5-tunnel` cannot be built on Windows — use WSL.
+> Note: to build the embedded Python proxy (Chaquopy), set the path to your own Python 3.11 interpreter via the Gradle property `chaquopy.buildPython` (for example, `./gradlew assembleRelease -Pchaquopy.buildPython=C:/Python311/python.exe`) or the `CHAQUOPY_BUILD_PYTHON` environment variable. By default, `python` from `PATH` is used. `hev-socks5-tunnel` cannot be built on Windows — use WSL.
 
 ### License
 

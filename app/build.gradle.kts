@@ -8,6 +8,11 @@ plugins {
 
 val abis = setOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
 
+val buildPython: String =
+    providers.gradleProperty("chaquopy.buildPython").orNull
+        ?: System.getenv("CHAQUOPY_BUILD_PYTHON")
+        ?: "python"
+
 android {
     namespace = "io.github.romanvht.byedpi"
     //noinspection GradleDependency
@@ -84,7 +89,7 @@ android {
 
 chaquopy {
     defaultConfig {
-        buildPython("C:/Users/maks/AppData/Local/Programs/Python/Python311/python.exe")
+        buildPython(buildPython)
         version = "3.11"
         pip {
             install("cryptography==42.0.8")
