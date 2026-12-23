@@ -1,66 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <include layout="@layout/app_toolbar" />
-
+    android:layout_height="match_parent">
+    <include layout="@layout/app_toolbar"/>
     <LinearLayout
+        android:orientation="vertical"
+        android:background="@android:color/transparent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:background="?android:attr/colorBackground">
-
+        android:layout_weight="1">
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingTop="16dp"
-            android:paddingBottom="12dp">
-
+            android:paddingBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/startStopButton"
-                android:layout_width="wrap_content"
-                android:layout_height="42dp"
                 android:layout_gravity="center_horizontal"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
+                android:id="@+id/startStopButton"
                 android:paddingLeft="10pt"
                 android:paddingRight="10pt"
-                android:textAllCaps="true"
                 android:focusable="true"
-                app:strokeWidth="0dp"
-                android:text="@string/test_start" />
-
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:text="@string/test_start"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:textAllCaps="true"
+                app:strokeWidth="0dp"/>
             <TextView
                 android:id="@+id/progressTextView"
+                android:paddingTop="6dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAlignment="center"
-                android:paddingTop="6dp"/>
+                android:textAlignment="center"/>
         </LinearLayout>
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/strategiesRecyclerView"
+            android:paddingTop="0dp"
+            android:paddingBottom="4dp"
+            android:clipToPadding="false"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingTop="0dp"
-            android:paddingBottom="4dp" />
-
+            android:layout_weight="1"/>
         <TextView
+            android:textSize="12sp"
             android:id="@+id/disclaimerTextView"
+            android:padding="16dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:text="@string/test_disclaimer"
-            android:textSize="12sp" />
-
+            android:text="@string/test_disclaimer"/>
     </LinearLayout>
-
 </LinearLayout>

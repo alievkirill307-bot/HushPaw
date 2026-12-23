@@ -1,70 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:focusable="true"
+    android:clickable="true"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="8dp"
     android:layout_marginTop="4dp"
-    android:layout_marginEnd="8dp"
     android:layout_marginBottom="4dp"
-    app:strokeWidth="0dp"
-    app:cardCornerRadius="12dp"
-    android:clickable="true"
-    android:focusable="true"
-    android:foreground="?attr/selectableItemBackground">
-
+    android:foreground="?attr/selectableItemBackground"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    app:cardCornerRadius="18dp"
+    app:strokeColor="@color/hp_glass_stroke"
+    app:strokeWidth="1dp">
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
-
+            android:padding="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
             <TextView
-                android:id="@+id/command_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textStyle="bold"
                 android:textSize="16sp"
-                android:textColor="?android:attr/textColorPrimary"
+                android:textStyle="bold"
+                android:textColor="@color/hp_text_primary"
+                android:id="@+id/command_name"
+                android:paddingBottom="4dp"
                 android:visibility="gone"
-                android:paddingBottom="4dp" />
-
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
             <TextView
+                android:textSize="14sp"
+                android:textColor="@color/hp_text_primary"
+                android:ellipsize="end"
                 android:id="@android:id/title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
-                android:textColor="?android:attr/textColorPrimary"
-                android:ellipsize="end"
-                android:maxLines="3" />
-
+                android:maxLines="3"/>
             <TextView
-                android:id="@android:id/summary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:textSize="12sp"
-                android:textColor="?attr/colorPrimary"
                 android:textStyle="bold"
+                android:textColor="?attr/colorPrimary"
+                android:id="@android:id/summary"
+                android:paddingTop="4dp"
                 android:visibility="gone"
-                android:paddingTop="4dp" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
         </LinearLayout>
-
         <ImageView
             android:id="@+id/pin_icon"
+            android:visibility="gone"
             android:layout_width="18dp"
             android:layout_height="18dp"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
             android:layout_margin="12dp"
             android:src="@drawable/ic_pin"
-            android:visibility="gone"
+            android:layout_alignParentTop="true"
             android:contentDescription="@string/cmd_history_pinned"
-            app:tint="?attr/colorPrimary" />
-
+            android:layout_alignParentEnd="true"
+            app:tint="?attr/colorPrimary"/>
     </RelativeLayout>
 </com.google.android.material.card.MaterialCardView>

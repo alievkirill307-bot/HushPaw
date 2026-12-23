@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
@@ -30,6 +31,11 @@ import io.github.romanvht.byedpi.databinding.ActivityMainBinding
 import io.github.romanvht.byedpi.services.ServiceManager
 import io.github.romanvht.byedpi.services.TestService
 import io.github.romanvht.byedpi.services.appStatus
+import io.github.romanvht.byedpi.tgproxy.TgProxyActivity
+import io.github.romanvht.byedpi.tgproxy.TgProxyBridge
+import io.github.romanvht.byedpi.tgproxy.TgProxyPreferences
+import io.github.romanvht.byedpi.tgproxy.TgProxyRuntime
+import io.github.romanvht.byedpi.tgproxy.TgProxyService
 import io.github.romanvht.byedpi.utility.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -39,6 +45,13 @@ import kotlin.system.exitProcess
 class MainActivity : BaseActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var historyUtils: HistoryUtils
+    private var updatingTgSwitch = false
+
+    private val tgProxyListener = object : TgProxyBridge.Listener {
+        override fun onStateChanged(state: String) {
+            updateTgProxyCard()
+        }
+    }
 
     companion object {
         private val TAG: String = MainActivity::class.java.simpleName
@@ -145,6 +158,7 @@ class MainActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         ServiceManager.refresh(this)
+        TgProxyRuntime.INSTANCE.init(this)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -230,6 +244,33 @@ class MainActivity : BaseActivity() {
             showStrategyPicker()
         }
 
+        binding.tgProxyCard.setOnClickListener {
+            startActivity(Intent(this, TgProxyActivity::class.java))
+        }
+
+        binding.tgProxyRestartButton.setOnClickListener {
+            TgProxyPreferences.INSTANCE.setEnabled(this, true)
+            TgProxyService.INSTANCE.restart(this)
+            openTelegramProxy()
+            binding.tgProxyCard.postDelayed({ updateTgProxyCard() }, 250)
+        }
+
+        binding.tgProxySettingsButton.setOnClickListener {
+            startActivity(Intent(this, TgProxyActivity::class.java))
+        }
+
+        binding.tgProxySwitch.setOnCheckedChangeListener { _, checked ->
+            if (updatingTgSwitch) return@setOnCheckedChangeListener
+            if (checked) {
+                TgProxyPreferences.INSTANCE.setEnabled(this, true)
+                TgProxyService.INSTANCE.start(this)
+            } else {
+                TgProxyPreferences.INSTANCE.setEnabled(this, false)
+                TgProxyService.INSTANCE.stop(this)
+            }
+            binding.tgProxyCard.postDelayed({ updateTgProxyCard() }, 250)
+        }
+
         if (!PermissionUtils.hasNotificationPermission(this)) {
             PermissionUtils.requestNotificationPermission(this, 1)
         } else {
@@ -241,7 +282,22 @@ class MainActivity : BaseActivity() {
             this.start()
         }
 
+        if (TgProxyPreferences.INSTANCE.isEnabled(this) && TgProxyBridge.INSTANCE.state == TgProxyBridge.STATE_STOPPED) {
+            TgProxyService.INSTANCE.start(this)
+        }
+
         ShortcutUtils.update(this)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        TgProxyBridge.INSTANCE.addListener(tgProxyListener)
+        updateTgProxyCard()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        TgProxyBridge.INSTANCE.removeListener(tgProxyListener)
     }
 
     override fun onResume() {
@@ -249,6 +305,7 @@ class MainActivity : BaseActivity() {
         ServiceManager.refresh(this)
         updateStatus()
         updateStrategyButton()
+        updateTgProxyCard()
     }
 
     override fun onDestroy() {
@@ -408,6 +465,43 @@ class MainActivity : BaseActivity() {
                     }
                 }
             }
+        }
+    }
+
+    private fun openTelegramProxy() {
+        val (dd, ee) = TgProxyPreferences.INSTANCE.buildLinks(this)
+        val link = ee.ifEmpty { dd }
+        if (link.isEmpty()) return
+
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
+        } catch (e: Exception) {
+            Log.w(TAG, "Unable to open Telegram", e)
+            ClipboardUtils.copy(this, link, getString(R.string.tg_proxy_link), showToast = false)
+            Toast.makeText(this, R.string.tg_proxy_link_copied, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun updateTgProxyCard() {
+        val state = TgProxyBridge.INSTANCE.state
+        val enabled = TgProxyPreferences.INSTANCE.isEnabled(this)
+        val running = state == TgProxyBridge.STATE_RUNNING || state == TgProxyBridge.STATE_STARTING
+        val checked = running || (state == TgProxyBridge.STATE_STOPPED && enabled)
+
+        updatingTgSwitch = true
+        binding.tgProxySwitch.isChecked = checked
+        updatingTgSwitch = false
+
+        binding.tgProxyActions.visibility = if (checked) View.VISIBLE else View.GONE
+
+        val port = TgProxyPreferences.INSTANCE.port(this)
+        binding.tgProxyStatus.text = when (state) {
+            TgProxyBridge.STATE_RUNNING -> getString(R.string.tg_proxy_card_running, "127.0.0.1:$port")
+            TgProxyBridge.STATE_STARTING -> getString(R.string.tg_proxy_state_starting)
+            TgProxyBridge.STATE_STOPPING -> getString(R.string.tg_proxy_state_stopping)
+            TgProxyBridge.STATE_ERROR -> getString(R.string.tg_proxy_state_error)
+            else -> if (enabled) getString(R.string.tg_proxy_state_stopped)
+            else getString(R.string.tg_proxy_state_disabled)
         }
     }
 

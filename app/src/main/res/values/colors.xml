@@ -1,5 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <color name="icon_color">#0B4680</color>
-    <color name="green_active">#4CAF50</color>
-</resources>
+    <color name="green_active">#3f444b</color>
+    <color name="hp_accent">#e5e5e7</color>
+    <color name="hp_accent_pressed">#c7c9ce</color>
+    <color name="hp_accent_soft">#33e5e5e7</color>
+    <color name="hp_divider">#1fffffff</color>
+    <color name="hp_glass_stroke">#30ffffff</color>
+    <color name="hp_glass_stroke_strong">#4dffffff</color>
+    <color name="hp_glass_surface">#b31b1d20</color>
+    <color name="hp_glass_surface_solid">#1b1d20</color>
+    <color name="hp_graphite">#0a0b0d</color>
+    <color name="hp_graphite_raised">#17191c</color>
+    <color name="hp_green">#3f444b</color>
+    <color name="hp_metal_surface">#24272b</color>
+    <color name="hp_red">#ff453a</color>
+    <color name="hp_ripple">#33ffffff</color>
+    <color name="hp_text_on_accent">#0b0c0e</color>
+    <color name="hp_text_primary">#f5f5f7</color>
+    <color name="hp_text_secondary">#a0a3a8</color>
+    <color name="hp_text_tertiary">#6c6f75</color>
+    <color name="icon_color">#08090b</color>
+    </resources>

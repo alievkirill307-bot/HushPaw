@@ -1,29 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <array name="languages">
-        <item name="system">Otomatik</item>
-        <item name="ru">Русский</item>
-        <item name="en">English</item>
-        <item name="tr">Türkçe</item>
-        <item name="kk">Қазақша</item>
-        <item name="vi">Tiếng Việt</item>
-    </array>
-
-    <array name="themes">
-        <item name="system">Sistem</item>
-        <item name="light">Açık</item>
-        <item name="dark">Karanlık</item>
-    </array>
-
-    <array name="byedpi_hosts_modes">
-        <item name="disable">Kapalı</item>
-        <item name="blacklist">Kara liste</item>
-        <item name="whitelist">Beyaz liste</item>
-    </array>
-
     <array name="applist_types">
-        <item name="disable">Kapalı</item>
-        <item name="blacklist">Kara liste</item>
-        <item name="whitelist">Beyaz liste</item>
+        <item>Kapalı</item>
+        <item>Kara liste</item>
+        <item>Beyaz liste</item>
+    </array>
+    <array name="byedpi_hosts_modes">
+        <item>Kapalı</item>
+        <item>Kara liste</item>
+        <item>Beyaz liste</item>
+    </array>
+    <array name="languages">
+        <item>Otomatik</item>
+        <item>Русский</item>
+        <item>English</item>
+        <item>Türkçe</item>
+        <item>Қазақша</item>
+        <item>Tiếng Việt</item>
+    </array>
+    <array name="themes">
+        <item>Sistem</item>
+        <item>Açık</item>
+        <item>Karanlık</item>
     </array>
 </resources>

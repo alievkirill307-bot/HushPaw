@@ -3,6 +3,7 @@ package io.github.romanvht.byedpi.fragments
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.widget.Toast
 import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
@@ -63,12 +64,6 @@ class MainSettingsFragment : PreferenceFragmentCompat() {
                 true
             }
 
-        findPreferenceNotNull<Preference>("donate")
-            .setOnPreferenceClickListener {
-                showDonateDialog()
-                true
-            }
-
         findPreferenceNotNull<Preference>("dns_ip_picker")
             .setOnPreferenceClickListener {
                 if (PrivateDnsUtils.getState(requireContext()) is PrivateDnsState.Configured) {
@@ -83,6 +78,12 @@ class MainSettingsFragment : PreferenceFragmentCompat() {
         findPreferenceNotNull<Preference>("private_dns")
             .setOnPreferenceClickListener {
                 PrivateDnsUtils.openSettings(requireContext())
+                true
+            }
+
+        findPreferenceNotNull<Preference>("check_updates")
+            .setOnPreferenceClickListener {
+                checkUpdates()
                 true
             }
 
@@ -104,8 +105,9 @@ class MainSettingsFragment : PreferenceFragmentCompat() {
     }
 
     private fun updatePreferences() {
+        if (!isAdded || preferenceScreen == null) return
         val cmdEnable = findPreferenceNotNull<SwitchPreference>("byedpi_enable_cmd_settings").isChecked
-        val mode = findPreferenceNotNull<ListPreference>("byedpi_mode").value.let { Mode.fromString(it) }
+        val mode = findPreferenceNotNull<ListPreference>("byedpi_mode").value?.let { Mode.fromString(it) } ?: Mode.VPN
         val dns = findPreferenceNotNull<Preference>("dns_ip_picker")
         val dnsEdit = findPreferenceNotNull<EditTextPreference>("dns_ip")
         val privateDns = findPreferenceNotNull<Preference>("private_dns")
@@ -243,5 +245,35 @@ class MainSettingsFragment : PreferenceFragmentCompat() {
     private fun openUrl(url: String) {
         val intent = Intent(Intent.ACTION_VIEW, url.toUri())
         startActivity(intent)
+    }
+
+    private fun checkUpdates() {
+        val ctx = requireContext()
+        Toast.makeText(ctx, R.string.checking_updates, Toast.LENGTH_SHORT).show()
+        UpdateUtils.INSTANCE.checkForUpdates(ctx) { release, error ->
+            if (!isAdded) return@checkForUpdates
+            if (release == null) {
+                val text = error ?: getString(R.string.update_latest)
+                Toast.makeText(requireContext(), text, Toast.LENGTH_SHORT).show()
+                return@checkForUpdates
+            }
+
+            val sb = StringBuilder()
+            sb.append(getString(R.string.update_message, BuildConfig.VERSION_NAME, release.tag))
+            if (release.notes.isNotBlank()) {
+                sb.append("\n\n")
+                sb.append(release.notes.take(500))
+            }
+            val message = sb.toString()
+
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.update_available)
+                .setMessage(message)
+                .setPositiveButton(R.string.update_download) { _, _ ->
+                    UpdateUtils.INSTANCE.downloadAndInstall(requireContext(), release)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 }

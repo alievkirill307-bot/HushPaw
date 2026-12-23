@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
   <p>
     <img src="photo_LOGO.jpg" alt="HushPaw logo" width="220" />
   </p>

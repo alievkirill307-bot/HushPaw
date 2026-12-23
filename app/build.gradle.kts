@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.chaquo.python")
 }
 
 val abis = setOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
@@ -11,14 +12,15 @@ android {
     namespace = "io.github.romanvht.byedpi"
     //noinspection GradleDependency
     compileSdk = 36
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "io.github.romanvht.byedpi"
-        minSdk = 21
+        applicationId = "io.github.romanvht.byedpi.demo"
+        minSdk = 24
         //noinspection OldTargetApi
         targetSdk = 34
-        versionCode = 1830
-        versionName = "1.8.3"
+        versionCode = 1831
+        versionName = "1.8.3-tgws"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -76,6 +78,19 @@ android {
             reset()
             include(*abis.toTypedArray())
             isUniversalApk = true
+        }
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        buildPython("C:/Users/maks/AppData/Local/Programs/Python/Python311/python.exe")
+        version = "3.11"
+        pip {
+            install("cryptography==42.0.8")
+            install("httpx==0.28.1")
+            install("h2==4.4.1")
+            install("anyio==4.16.0")
         }
     }
 }

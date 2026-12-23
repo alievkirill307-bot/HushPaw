@@ -1,46 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
-
+    android:layout_height="wrap_content">
     <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_vertical"
         android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
-
+        android:paddingEnd="24dp">
         <TextView
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:ellipsize="end"
             android:id="@+id/strategyName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:textStyle="bold"
-            android:textSize="14sp" />
-
+            android:maxLines="1"/>
         <TextView
+            android:textSize="14sp"
+            android:ellipsize="end"
             android:id="@+id/strategyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxLines="3"
-            android:ellipsize="end"
-            android:textSize="14sp"
-            android:layout_marginTop="2dp" />
-
+            android:layout_marginTop="2dp"
+            android:maxLines="3"/>
     </LinearLayout>
-
     <View
         android:id="@+id/strategyDivider"
+        android:background="?android:attr/listDivider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
         android:alpha="0.35"
-        android:background="?android:attr/listDivider" />
-
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"/>
 </LinearLayout>

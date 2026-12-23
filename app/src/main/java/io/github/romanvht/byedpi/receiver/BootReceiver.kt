@@ -9,6 +9,8 @@ import android.util.Log
 import io.github.romanvht.byedpi.data.Mode
 import io.github.romanvht.byedpi.data.START_ACTION
 import io.github.romanvht.byedpi.services.ServiceManager
+import io.github.romanvht.byedpi.tgproxy.TgProxyPreferences
+import io.github.romanvht.byedpi.tgproxy.TgProxyService
 import io.github.romanvht.byedpi.utility.getPreferences
 import io.github.romanvht.byedpi.utility.mode
 import kotlinx.coroutines.CoroutineScope
@@ -46,6 +48,14 @@ class BootReceiver : BroadcastReceiver() {
                     } finally {
                         pending.finish()
                     }
+                }
+            }
+
+            if (TgProxyPreferences.INSTANCE.isEnabled(context) && TgProxyPreferences.INSTANCE.isAutostart(context)) {
+                try {
+                    TgProxyService.INSTANCE.start(context.applicationContext)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to start TG proxy after boot", e)
                 }
             }
         }

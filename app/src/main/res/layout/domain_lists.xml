@@ -1,44 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
+    android:layout_height="match_parent">
     <RelativeLayout
         android:id="@+id/add_new_list_button"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:background="?android:attr/selectableItemBackground"
-        android:clickable="true"
+        android:padding="16dp"
         android:focusable="true"
-        android:padding="16dp">
-
+        android:clickable="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
         <TextView
+            android:textAppearance="?android:attr/textAppearanceListItem"
             android:id="@+id/add_list_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/domain_list_add_new"
-            android:textAppearance="?android:attr/textAppearanceListItem" />
-
+            android:text="@string/domain_list_add_new"/>
         <TextView
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/add_list_title"
             android:text="@string/domain_list_add_new_summary"
-            android:textAppearance="?android:attr/textAppearanceListItemSecondary" />
-
+            android:layout_below="@+id/add_list_title"/>
     </RelativeLayout>
-
     <View
+        android:background="?android:attr/listDivider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?android:attr/listDivider" />
-
+        android:layout_height="1dp"/>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/domain_lists_recycler"
+        android:padding="8dp"
+        android:clipToPadding="false"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:padding="8dp" />
+        android:layout_weight="1"/>
 </LinearLayout>

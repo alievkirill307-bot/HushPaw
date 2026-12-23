@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ByeDPI" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+        <item name="android:colorBackground">@color/hp_graphite</item>
+        <item name="android:textColorPrimary">@color/hp_text_primary</item>
+        <item name="android:textColorSecondary">@color/hp_text_secondary</item>
+        <item name="android:windowBackground">@drawable/bg_hushpaw_graphite</item>
+        <item name="android:textColorHint">@color/hp_text_tertiary</item>
+        <item name="android:textColorTertiary">@color/hp_text_tertiary</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:textAppearanceListItem">@style/TextPrimary</item>
+        <item name="android:textAppearanceListItemSecondary">@style/TextSummary</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextSummary</item>
+        <item name="alertDialogTheme">@style/CustomAlertDialog</item>
+        <item name="colorAccent">@color/hp_accent</item>
+        <item name="colorControlActivated">@color/hp_accent</item>
+        <item name="colorControlHighlight">@color/hp_ripple</item>
+        <item name="colorControlNormal">@color/hp_text_secondary</item>
+        <item name="colorOnBackground">@color/hp_text_primary</item>
+        <item name="colorOnPrimary">#0b0c0e</item>
+        <item name="colorOnSecondary">#0b0c0e</item>
+        <item name="colorOnSurface">@color/hp_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/hp_text_secondary</item>
+        <item name="colorPrimary">@color/hp_accent</item>
+        <item name="colorPrimaryVariant">@color/hp_accent_pressed</item>
+        <item name="colorSecondary">@color/hp_accent</item>
+        <item name="colorSecondaryVariant">@color/hp_accent_pressed</item>
+        <item name="colorSurface">@color/hp_glass_surface_solid</item>
+        <item name="colorSurfaceContainer">@color/hp_glass_surface_solid</item>
+        <item name="colorSurfaceContainerHigh">@color/hp_metal_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/hp_metal_surface</item>
+        <item name="colorSurfaceContainerLow">@color/hp_glass_surface_solid</item>
+        <item name="colorSurfaceVariant">@color/hp_graphite_raised</item>
+        <item name="preferenceTheme">@style/HushPawPreferenceTheme</item>
+        <item name="switchPreferenceStyle">@style/App.Preference.SwitchPreference</item>
+        <item name="switchStyle">@style/HushPawSwitch</item>
+        <item name="materialCardViewStyle">@style/SmallShadowCard</item>
+    </style>
+
+    <style name="AppToolbar" parent="Widget.Material3.Toolbar.Surface">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="navigationIconTint">@color/hp_text_primary</item>
+        <item name="subtitleTextColor">@color/hp_text_secondary</item>
+        <item name="titleTextColor">@color/hp_text_primary</item>
+    </style>
+
+    <style name="CircleButton" parent="Widget.Material3.Button.Icon">
+        <item name="cornerRadius">60dp</item>
+        <item name="android:textSize">0sp</item>
+    </style>
+
+    <style name="App.Preference.SwitchPreference" parent="Preference.SwitchPreference.Material">
+        <item name="android:widgetLayout">@layout/material_switch</item>
+    </style>
+
+    <style name="CustomAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:colorBackground">@color/hp_glass_surface_solid</item>
+        <item name="android:textColorPrimary">@color/hp_text_primary</item>
+        <item name="android:textColorSecondary">@color/hp_text_secondary</item>
+        <item name="android:windowBackground">@drawable/bg_hushpaw_alert</item>
+        <item name="android:textColorHint">@color/hp_text_tertiary</item>
+        <item name="android:textColorLink">@color/hp_accent</item>
+        <item name="colorAccent">@color/hp_accent</item>
+        <item name="colorControlActivated">@color/hp_accent</item>
+        <item name="colorControlNormal">@color/hp_text_secondary</item>
+        <item name="colorOnBackground">@color/hp_text_primary</item>
+        <item name="colorOnSurface">@color/hp_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/hp_text_secondary</item>
+        <item name="colorSurface">@color/hp_glass_surface_solid</item>
+        <item name="colorSurfaceVariant">@color/hp_graphite_raised</item>
+    </style>
+
+    <style name="TextPrimary" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/hp_text_primary</item>
+    </style>
+
+    <style name="TextSummary" parent="TextAppearance.AppCompat.Subhead">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/hp_text_secondary</item>
+    </style>
+
+    <style name="PillCard">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>
