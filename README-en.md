@@ -1,46 +1,55 @@
 <div align="center">
   <p>
-    <img src="https://github.com/romanvht/ByeDPIAndroid/raw/master/.github/images/app.svg" alt="Логотип ByeDPI" width="200" />
+    <img src="photo_LOGO.jpg" alt="HushPaw logo" width="220" />
   </p>
-  <h1>ByeByeDPI Android</h1>
+  <h1>HushPaw</h1>
   <p>
     <a href="README.md">Русский</a> |
-    English |
-    <a href="README-tr.md">Türkçe</a>
-  </p>
-  <p>
-    <a href="https://github.com/romanvht/ByeByeDPI/releases/latest"><img src="https://img.shields.io/github/v/release/romanvht/ByeByeDPI" alt="Latest Release" /></a>
-    <a href="https://github.com/romanvht/ByeByeDPI/releases"><img src="https://img.shields.io/github/downloads/romanvht/ByeByeDPI/total" alt="Downloads" /></a>
-    <a href="https://github.com/romanvht/ByeByeDPI/blob/master/LICENSE"><img src="https://img.shields.io/github/license/romanvht/ByeByeDPI" alt="License" /></a>
-    <a href="https://github.com/romanvht/ByeByeDPI"><img src="https://img.shields.io/github/languages/code-size/romanvht/ByeByeDPI" alt="GitHub code size in bytes"/></a>
+    English
   </p>
 </div>
 
-An Android application that runs ByeDPI locally and redirects all traffic through it.
+**HushPaw** is an independent Android project that combines two tools in a single app: a local DPI bypass powered by ByeDPI and a local Telegram WS/MTProto proxy.
 
-For stable operation, you may need to adjust the settings. More information about the available options can be found in the [ByeDPI documentation](https://github.com/hufrea/byedpi/blob/main/README.md).
+The app runs entirely on the device and does not send traffic to remote servers. It is not a VPN, it does not encrypt your traffic and does not hide your IP address — Android's VPN mode is used only to route traffic inside the device.
 
-This application is not a VPN. It uses Android’s VPN mode to redirect traffic, but it does not send any data to a remote server. It does not encrypt your traffic or hide your IP address.
+<p align="center">
+  <img src="Screenshot_2026_demo.jpg" alt="HushPaw main screen" width="320" />
+</p>
 
-The application has only one official website:
-https://byebyedpi.xyz
+<p align="center"><sub>HushPaw main screen: connection control, Telegram WS Proxy status and quick access to settings</sub></p>
 
 ---
 
 ### Features
 
-* Automatically starts the service when the device boots
+<table>
+<tr>
+<td valign="top">
+
+* Runs ByeDPI locally and redirects traffic through it
+* Built-in local Telegram WS/MTProto proxy
+* Automatically starts the service on device boot
 * Saves command-line parameter lists
-* Improved compatibility with Android TV/BOX devices
+
+</td>
+<td valign="top">
+
 * Per-app split tunneling
 * Settings import and export
+* Improved compatibility with Android TV/BOX devices
+* Parameter editor, strategy finder and saved lists
+
+</td>
+</tr>
+</table>
 
 ### Usage
 
 * Enable the corresponding option in the settings to use automatic startup.
-* It is recommended to connect to the VPN once in order to accept the permission request.
-* After that, the application will automatically start the service when the device boots, depending on the selected mode: VPN or Proxy.
-* Comprehensive community guide: [ByeByeDPI-Manual](https://byebyedpi.xyz)
+* It is recommended to connect to the VPN once to accept the system permission request.
+* After that, the app starts the service automatically on boot according to the selected mode (VPN/Proxy).
+* ByeDPI options are described in the [ByeDPI documentation](https://github.com/hufrea/byedpi/blob/main/README.md).
 
 ### Building
 
@@ -50,28 +59,31 @@ https://byebyedpi.xyz
 git clone --recurse-submodules
 ```
 
-2. Run the build script from the repository root:
+2. Run the build from the repository root:
 
 ```bash
 ./gradlew assembleRelease
 ```
 
-3. The APK will be located in:
-   `app/build/outputs/apk/release/`
+3. The APK will be located in `app/build/outputs/apk/release/`
 
-> Note: hev_socks5_tunnel cannot be built on Windows. You will need to use WSL.
+> Note: to build the embedded Python proxy (Chaquopy), set the path to your own Python interpreter in `app/build.gradle.kts`. `hev-socks5-tunnel` cannot be built on Windows — use WSL.
 
-### Signing Certificate Hash
+### License
 
-SHA-256:
-`77:45:10:75:AC:EA:40:64:06:47:5D:74:D4:59:88:3A:49:A6:40:51:FA:F3:2E:42:F7:18:F3:F9:77:7A:8D:FB`
+This project is licensed under the **GNU GPL v3** — see the [LICENSE](LICENSE) file.
 
-### Dependencies
+### Based on and acknowledgements
 
-* [ByeDPI](https://github.com/hufrea/byedpi)
-* [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
+HushPaw is an independent project assembled from the source code of two open-source projects, with the idea taken from a third:
 
-### Acknowledgements
+* [romanvht/ByeByeDPI](https://github.com/romanvht/ByeByeDPI) — the Android app base and the local DPI bypass engine.
+* [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) — the source code of the local Telegram WS/MTProto proxy (MIT License, © Flowseal).
+* [amurcanov/tg-ws-proxy-android](https://github.com/amurcanov/tg-ws-proxy-android) — the idea of an Android app with an embedded proxy. The repository is abandoned and archived.
 
-* [hufrea](https://github.com/hufrea) — for [ByeDPI](https://github.com/hufrea/byedpi)
-* [dovecoteescapee](https://github.com/dovecoteescapee) — for the original implementation of [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid)
+Also used:
+
+* [hufrea/byedpi](https://github.com/hufrea/byedpi) — the DPI bypass engine.
+* [heiher/hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) — the SOCKS5 tunnel.
+* [dovecoteescapee/ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid) — the original implementation of the ByeDPI-based Android app.
+
